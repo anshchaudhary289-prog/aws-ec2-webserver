@@ -71,7 +71,7 @@ EOF
 fi
 
 echo "==> Verifying nginx is responding locally"
-if curl -fsS http://127.0.0.1/ >/dev/null; then
+if curl -fsS -m 5 http://127.0.0.1/ >/dev/null; then
   echo "    Local check OK: nginx returned the page on port 80."
 else
   echo "    Warning: nginx did not respond on http://127.0.0.1/ — check 'systemctl status nginx'." >&2
