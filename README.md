@@ -80,6 +80,12 @@ curl -I http://<public-ip>
 
 Or simply open `http://<public-ip>` in a browser — you should see the status page with the server details.
 
+On the instance itself, `scripts/health-check.sh` runs the whole verification as one command — nginx service active, port 80 listening, the local page serving the expected content, and the public IP answering — printing PASS / FAIL / SKIP per check and exiting non-zero if anything fails, so it can be wired into cron or monitoring:
+
+```bash
+./scripts/health-check.sh
+```
+
 ## Cleanup — avoid charges
 
 A stopped lab is a forgotten bill. When you are done:
@@ -97,7 +103,8 @@ aws-ec2-webserver/
 ├── index.html                 <- status page served by the web server
 ├── user-data.sh               <- paste into EC2 user data at launch
 ├── scripts/
-│   └── setup-webserver.sh     <- run on an existing instance over SSH
+│   ├── setup-webserver.sh     <- run on an existing instance over SSH
+│   └── health-check.sh        <- verify the deployment (PASS/FAIL per check)
 └── .gitignore
 ```
 
